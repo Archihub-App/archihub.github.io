@@ -2,6 +2,35 @@
 title: 'CHANGELOG'
 description: ''
 ---
+## [2.1.0] _2 de diciembre de 2026_
+
+### Added
+- **Ajustes de edición**: una nueva pantalla de Catalogación que reúne las listas desplegables y la configuración de exploración, mostrando el número de listas, formularios y colecciones en cada sección.
+- Listas desplegables: una nueva vista de tabla que muestra una vista previa de las tres primeras opciones de cada lista, su número total de opciones y los formularios que la utilizan.
+- Configuración de exploración: las colecciones mostradas en Explorar se presentan como carpetas o como tabla, y al crear una se define la carpeta inicial y cómo se muestran sus registros.
+- Tareas de usuario:
+  - un nuevo estado **En progreso**, al que pasa una tarea cuando la persona asignada la abre;
+  - los editores y transcriptores pueden asignarse tareas a sí mismos;
+  - notificaciones para los participantes de cada tarea;
+  - el título, las instrucciones, la fecha límite y la ubicación se guardan junto con la tarea para que la persona asignada también pueda verlos;
+  - tareas sobre toda una colección o sobre la pantalla de carga. Solo se asignan a editores con permiso para editar la colección y puede haber varias abiertas sobre la misma colección;
+  - un nuevo diálogo para crear tareas y un nuevo panel de detalle.
+- Carpetas personales: los usuarios pueden crear, renombrar y eliminar carpetas privadas para organizar sus favoritos y fragmentos, etiquetar elementos en múltiples carpetas y filtrar favoritos y fragmentos por carpeta o sin asignar.
+- Perfil de usuario: se registra la fecha del último cambio de contraseña (`password_changed_at`), actualizada al cambiar o restablecer la contraseña.
+
+### Changed
+- Tareas de usuario: devolver una tarea la deja pendiente de nuevo y se elimina el estado `rejected`. **Al arrancar, el backend mueve automáticamente a `pending` las tareas guardadas como `rejected`.**
+- Tareas de usuario: quien creó la tarea o un administrador puede eliminarla, y sus notificaciones se eliminan con ella.
+- Puntos de permiso: se elimina `usertasks.comment`. Pueden comentar en una tarea sus participantes, los líderes de equipo y los administradores. `usertasks.manage` cubre asignar tareas a otros usuarios, ver todas las tareas y aprobar o devolver tareas. En instalaciones que tuvieran configurado el punto eliminado, esa configuración se ignora.
+- Estadísticas del perfil de usuario: `resources_count` y `files_count` reemplazan a `records_created` y `collections_count`, manteniéndose sincronizados al crear o eliminar recursos y archivos.
+- Al arrancar, el backend calcula qué formularios usan cada lista desplegable, rellena los contadores de recursos/archivos y las fechas de cambio de contraseña en los perfiles de usuario existentes, y crea los nuevos índices para notificaciones de tareas, carpetas personales y contadores de registros. No requiere ningún paso manual; se recomienda hacer una copia de seguridad de la base de datos antes de actualizar.
+- La barra lateral se reorganiza en secciones.
+- Accesibilidad: todos los botones de solo icono tienen un nombre accesible y se eliminaron los controles anidados de las tablas y zonas de carga de archivos.
+
+### Fixed
+- La fecha límite de las tareas ya no se muestra un día antes según la zona horaria.
+- El listado de tareas incluye la conversación de cada tarea.
+
 ## [2.0.2] _19 November 2026_
 
 ### Added
